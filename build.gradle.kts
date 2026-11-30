@@ -28,6 +28,8 @@ dependencies {
     implementation("io.javalin:javalin-micrometer")
     implementation("io.micrometer:micrometer-registry-prometheus:$micrometerVersion")
     implementation("org.opensearch.client:opensearch-java:$opensearchVersion")
+    // Fjern avhengigheten når vi bruker opensearch-java 3.11.1 eller nyere med rettelsen fra https://github.com/opensearch-project/opensearch-java/pull/2296
+    runtimeOnly("org.reactivestreams:reactive-streams:1.0.4")
     implementation("net.logstash.logback:logstash-logback-encoder:$logbackEncoderVersion")
 
     testImplementation(platform("org.junit:junit-bom:$junitVersion"))
